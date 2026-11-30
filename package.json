@@ -1,0 +1,57 @@
+{
+  "name": "arv-dj-tool-studio",
+  "version": "2.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test export.test.js tests/*.test.js",
+    "lint": "eslint .",
+    "test:electron": "electron tests/electron.cjs",
+    "dist": "electron-builder --win portable --x64",
+    "postinstall": "node node_modules/electron/install.js",
+    "test:portable": "node tests/portable.cjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.0",
+    "eslint": "10.16.0",
+    "globals": "16.5.0",
+    "prettier": "3.6.2"
+  },
+  "build": {
+    "appId": "ch.arv.djtoolstudio",
+    "productName": "ARV DJ Tool Studio",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "export.js",
+      "package.json",
+      "main/**/*",
+      "src/**/*",
+      "!src/core/testsignals.js",
+      "THIRD_PARTY_LICENSES.md",
+      "USER_GUIDE.md",
+      "renderer.js"
+    ],
+    "asarUnpack": [
+      "**/ffmpeg-static/**"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist/performance"
+    }
+  },
+  "description": "Offline multitrack DJ sampler and audio workstation",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

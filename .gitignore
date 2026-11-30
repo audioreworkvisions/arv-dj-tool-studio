@@ -1,0 +1,15 @@
+# npm-Abhängigkeiten und Diagnoseprotokolle
+node_modules/
+npm-debug.log*
+
+# Electron-Builder-Ausgabe (portable EXE und entpackte Anwendung)
+/dist/
+
+# Lokale Prüfwerkzeuge
+/coverage/
+.eslintcache
+
+# Metadaten des Dateimanagers
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ARV DJ Tool Studio · Performance Edition</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <b>ARV</b>
+        <div>DJ TOOL STUDIO<small>PERFORMANCE EDITION</small></div>
+      </div>
+      <div id="transport"></div>
+      <output id="position">001 · 1</output>
+    </header>
+    <div id="shell">
+      <nav aria-label="Arbeitsbereiche">
+        <div class="nav-label">WORKSPACE</div>
+        <div id="nav"></div>
+        <div class="nav-label">SESSION</div>
+        <div id="browser"></div>
+      </nav>
+      <main>
+        <div class="page-head">
+          <h1 id="page-title">Audio Cutter</h1>
+          <span id="session-title"></span>
+        </div>
+        <div id="workspace">
+          <article id="center"></article>
+          <aside id="inspector"></aside>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <button id="collapse" title="Browser ein-/ausblenden">☰</button
+      ><span id="status" role="status">Studio startet …</span><button id="cancel" hidden>Abbrechen</button
+      ><meter id="master-meter" min="0" max="1" aria-label="Master Peak"></meter
+      ><output id="master-level">−∞ dBFS</output><output id="metrics"></output>
+    </footer>
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>
